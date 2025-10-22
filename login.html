@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock - Secure Login</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-green': '#10B981', /* Emerald Green for a clean, 'smart' look */
+                        'dark-bg': '#0F172A', 
+                        'card-bg': '#1E293B', 
+                        'ghost-color': '#10B981', /* Using primary-green for the ghost */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Styles for centering */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Using Tailwind classes for the background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- Ghost Animation Styles (Pure CSS) --- */
+        .ghost {
+            width: 100px;
+            height: 100px;
+            background: var(--ghost-color, #10B981); /* Use primary-green or fallback */
+            border-radius: 50% 50% 0 0; /* Rounded top */
+            position: relative;
+            margin: 20px auto 40px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4); /* Shadow to match color */
+        }
+        
+        /* The signature wavy bottom, using pseudo-elements and clip-path */
+        .ghost::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: white; /* Hide the bottom edge */
+            /* Creates the wavy bottom using clip-path (simplified for robustness) */
+            clip-path: polygon(0% 0%, 15% 100%, 30% 0%, 50% 100%, 70% 0%, 85% 100%, 100% 0%);
+            background: var(--ghost-color, #10B981);
+        }
+
+        .eye {
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        .pupil {
+            width: 10px;
+            height: 10px;
+            background: #0F172A; /* Dark pupil */
+            border-radius: 50%;
+            position: absolute;
+            transition: transform 0.2s; /* Smooth transition for shrinking */
+        }
+        
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="w-full max-w-sm">
+
+        <!-- Login / Register Form Card -->
+        <div class="bg-white p-8 rounded-xl shadow-2xl relative border-t-4 border-primary-green">
+            
+            <!-- Ghost Animation Container -->
+            <div class="ghost" id="ghost" style="--ghost-color: #10B981;">
+                <div class="eye" id="eyeLeft" style="left: 20px; top: 20px;">
+                    <div class="pupil" id="pupilLeft" style="left: 10px; top: 10px;"></div>
+                </div>
+                <div class="eye" id="eyeRight" style="left: 50px; top: 20px;">
+                    <div class="pupil" id="pupilRight" style="left: 10px; top: 10px;"></div>
+                </div>
+            </div>
+
+            <h1 class="text-3xl font-extrabold text-gray-900 mb-2 text-center">SmartStock Access</h1>
+            <p id="formTitle" class="text-xl font-semibold text-primary-green mb-6 text-center">Login</p>
+            
+            <!-- Message Area (Replaces alert()) -->
+            <div id="message-box" class="hidden p-3 mb-4 rounded-lg text-sm font-medium" role="alert"></div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                <input id="username" type="text" placeholder="Username or Email" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-green focus:border-primary-green transition duration-150" />
+                <input id="password" type="password" placeholder="Password" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-green focus:border-primary-green transition duration-150" />
+                <button type="submit" class="w-full py-2 px-4 rounded-md shadow-lg text-sm font-medium text-white bg-primary-green hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-green transition duration-200 transform hover:scale-[1.01]">
+                    Login
+                </button>
+            </form>
+
+            <!-- Register Form (Initially Hidden) -->
+            <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+                <input id="regEmail" type="email" placeholder="Email" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-green focus:border-primary-green transition duration-150" />
+                <input id="regUsername" type="text" placeholder="Username" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-green focus:border-primary-green transition duration-150" />
+                <input id="regPassword" type="password" placeholder="Password" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-green focus:border-primary-green transition duration-150" />
+                <button type="submit" class="w-full py-2 px-4 rounded-md shadow-lg text-sm font-medium text-white bg-primary-green hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-green transition duration-200 transform hover:scale-[1.01]">
+                    Register
+                </button>
+            </form>
+            
+            <!-- Toggle Links -->
+            <div class="mt-4 text-center">
+                <div class="toggle text-sm cursor-pointer text-gray-500 hover:text-primary-green transition duration-150" id="toggleToRegister">
+                    Don't have an account? <span class="font-semibold text-primary-green underline">Register here!</span>
+                </div>
+                <div class="toggle text-sm cursor-pointer text-gray-500 hover:text-primary-green transition duration-150 hidden" id="toggleToLogin">
+                    Already have an account? <span class="font-semibold text-primary-green underline">Login here!</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const ghost = document.getElementById('ghost');
+        const pupilLeft = document.getElementById('pupilLeft');
+        const pupilRight = document.getElementById('pupilRight');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const regPasswordInput = document.getElementById('regPassword');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const toggleToRegister = document.getElementById('toggleToRegister');
+        const toggleToLogin = document.getElementById('toggleToLogin');
+        const formTitle = document.getElementById('formTitle');
+        const messageBox = document.getElementById('message-box');
+
+        // --- Helper function for non-alert messages ---
+        const showMessage = (type, message) => {
+            messageBox.textContent = message;
+            messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700');
+            if (type === 'success') {
+                messageBox.classList.add('bg-green-100', 'text-green-700');
+            } else {
+                messageBox.classList.add('bg-red-100', 'text-red-700');
+            }
+        };
+
+        // --- Ghost Animation Logic ---
+        
+        // Function to make the eyes follow the mouse (updated to handle bounding box more accurately)
+        document.addEventListener('mousemove', (event) => {
+            // Get center of the ghost's card element, not the whole window
+            const cardRect = ghost.parentElement.getBoundingClientRect();
+            const rect = ghost.getBoundingClientRect();
+            
+            // Calculate center of the ghost head relative to the viewport
+            const ghostCenterX = rect.left + rect.width / 2;
+            const ghostCenterY = rect.top + rect.height / 2;
+            
+            // Calculate angle from ghost center to cursor
+            const angle = Math.atan2(event.clientY - ghostCenterY, event.clientX - ghostCenterX);
+
+            // Maximum movement distance for pupil (in px)
+            const maxMove = 3; 
+
+            // Calculate movement based on angle
+            const xMove = Math.cos(angle) * maxMove;
+            const yMove = Math.sin(angle) * maxMove;
+
+            // Apply transform to pupil
+            const setPupilPosition = (pupil) => {
+                // Pupils are initially at (10, 10) inside a 30x30 eye container
+                pupil.style.left = `${10 + xMove}px`;
+                pupil.style.top = `${10 + yMove}px`;
+            };
+
+            setPupilPosition(pupilLeft);
+            setPupilPosition(pupilRight);
+        });
+
+        // Function to shrink pupils when typing password
+        function shrinkPupils() {
+            pupilLeft.style.transform = 'scale(0.1)'; 
+            pupilRight.style.transform = 'scale(0.1)';
+        }
+
+        // Function to restore pupils when not typing password
+        function restorePupils() {
+            pupilLeft.style.transform = 'scale(1)'; 
+            pupilRight.style.transform = 'scale(1)';
+        }
+
+        // Add event listeners for password fields
+        passwordInput.addEventListener('focus', shrinkPupils);
+        passwordInput.addEventListener('blur', restorePupils);
+        regPasswordInput.addEventListener('focus', shrinkPupils);
+        regPasswordInput.addEventListener('blur', restorePupils);
+
+        // --- Form Toggle Logic ---
+
+        // Toggle to register form
+        toggleToRegister.addEventListener('click', () => {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+            toggleToRegister.classList.add('hidden');
+            toggleToLogin.classList.remove('hidden');
+            formTitle.textContent = 'Register';
+            messageBox.classList.add('hidden'); // Clear message
+        });
+
+        // Toggle to login form
+        toggleToLogin.addEventListener('click', () => {
+            registerForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+            toggleToLogin.classList.add('hidden');
+            toggleToRegister.classList.remove('hidden');
+            formTitle.textContent = 'Login';
+            messageBox.classList.add('hidden'); // Clear message
+        });
+
+        // --- Form Submission Handlers (Simulated) ---
+
+        // Handle registration
+        function handleRegister(event) {
+            event.preventDefault(); 
+            messageBox.classList.add('hidden');
+
+            const email = document.getElementById('regEmail').value;
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            
+            // Simulate processing time
+            showMessage('processing', 'Registering user...');
+            
+            setTimeout(() => {
+                // Show success message and switch to login
+                showMessage('success', `Success! ${username} registered. Please log in.`);
+                loginForm.reset();
+                registerForm.reset();
+                toggleToLogin.click(); // Programmatically switch to login mode
+            }, 1500); 
+        }
+
+        // Handle login
+        function handleLogin(event) {
+            event.preventDefault(); 
+            messageBox.classList.add('hidden');
+            
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+            
+            // Simple validation check
+            if (!username || !password) {
+                showMessage('error', 'Please fill in both the username and password fields.');
+                return;
+            }
+
+            // Simulate processing time
+            showMessage('processing', 'Attempting login...');
+            
+            setTimeout(() => {
+                // Show welcome message
+                showMessage('success', `Welcome, ${username}! Login successful. Redirecting to dashboard...`);
+                // In a real application, you would now redirect: window.location.href = 'dashboard.html';
+                loginForm.reset();
+            }, 1500);
+        }
+
+        // Attach handlers to the window object so they can be called from onsubmit
+        window.handleRegister = handleRegister;
+        window.handleLogin = handleLogin;
+    </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock - Home Inventory Manager</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom configuration for Inter font and colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-green': '#10B981', /* Emerald Green for a clean, 'smart' look */
+                        'dark-bg': '#0F172A', /* Slate 900 */
+                        'card-bg': '#1E293B', /* Slate 800 */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* --- Font Styling Enhancement --- */
+        /* Use a robust font stack starting with Inter for maximum consistency and modern feel */
+        body { 
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; 
+            scroll-behavior: smooth; 
+        }
+        .feature-card {
+            /* Subtle box shadow for lift */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-xl sticky top-0 z-10">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-extrabold text-primary-green">SmartStock</h1>
+            <div class="space-x-4">
+                <a href="#intro" class="text-gray-600 hover:text-primary-green transition duration-150 font-medium">Home</a>
+                <a href="#features" class="text-gray-600 hover:text-primary-green transition duration-150 font-medium">Features</a>
+                <!-- Updated link to point to a separate login file -->
+                <a href="login.html" id="nav-access" class="text-primary-green border border-primary-green hover:bg-primary-green hover:text-white transition duration-150 py-1 px-4 rounded-full font-semibold">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- 1. Introductory Page (Hero Section) -->
+        <section id="intro" class="bg-dark-bg text-white p-10 md:p-16 rounded-2xl shadow-2xl mb-16">
+            <div class="text-center">
+                <p class="text-primary-green text-sm uppercase font-semibold mb-3 tracking-wider">The Intelligent Home Manager</p>
+                <!-- FONT STYLING CHANGE: Increased desktop size and added tracking-tighter -->
+                <h2 class="text-4xl md:text-7xl font-extrabold leading-tight mb-6 tracking-tighter">
+                    SmartStock: Centralized Access to Your Home Inventory
+                </h2>
+                <p class="text-gray-300 max-w-4xl mx-auto text-lg mb-8">
+                    SmartStock provides a seamless, secure platform to track, manage, and analyze every item in your home. Built with a focus on real-time data, predictive insights, and robust PostgreSQL backend.
+                </p>
+                <!-- Button now links to the login file -->
+                <a href="login.html" class="bg-primary-green hover:bg-emerald-600 text-white font-bold py-3 px-10 rounded-xl shadow-lg transition duration-300 transform hover:scale-105">
+                    Secure Login (Cat Interface)
+                </a>
+                <p class="text-gray-400 text-xs mt-3">Powered by Vanilla JS, Chart.js, and PostgreSQL.</p>
+            </div>
+        </section>
+
+        <!-- 2. Feature Section (The Core Content) -->
+        <section id="features" class="py-12 mt-10">
+            <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-10 text-center">Core Functionalities & Technical Focus</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Feature Card 1: Inventory & Data Management -->
+                <div class="bg-white p-6 rounded-xl feature-card border-t-4 border-primary-green hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
+                    <div class="text-primary-green mb-3">
+                        <!-- Database/Storage Icon -->
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10h16V7a2 2 0 00-2-2H6a2 2 0 00-2 2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 15l-3-3m0 0l-3 3m3-3v8m4-11h-4"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Robust Data Structure & Input</h4>
+                    <!-- FONT STYLING FIX: Changed text-sm to text-base and space-y-1 to space-y-2 for better legibility and spacing -->
+                    <ul class="text-gray-700 text-base list-disc pl-5 space-y-2">
+                        <li><strong>PostgreSQL Backend:</strong> Secure storage for user and inventory data.</li>
+                        <li><strong>Detailed Products:</strong> Add items with Name, Quantity, and Expiry Date.</li>
+                        <li><strong>Dynamic Categories:</strong> Category dropdown list updates based on existing products.</li>
+                        <li><strong>Secure Auth:</strong> User passwords are securely stored using <strong>bcrypt hashing</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- Feature Card 2: Real-Time Dashboard & Control -->
+                <div class="bg-white p-6 rounded-xl feature-card border-t-4 border-primary-green hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
+                    <div class="text-primary-green mb-3">
+                        <!-- Dashboard/Screen Icon -->
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1v-3m0 0V9a2 2 0 00-2-2h-4a2 2 0 00-2 2v8m0 0H9m2-2h4"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Interactive Dashboard Management</h4>
+                    <!-- FONT STYLING FIX: Changed text-sm to text-base and space-y-1 to space-y-2 for better legibility and spacing -->
+                    <ul class="text-gray-700 text-base list-disc pl-5 space-y-2">
+                        <li><strong>Real-Time Display:</strong> View all inventory items in a responsive card layout.</li>
+                        <li><strong>Inline Editing:</strong> Easily modify quantity or expiry date directly in the list.</li>
+                        <li><strong>Usage Tracking:</strong> Quantity **auto-decreases** when an item is marked as used.</li>
+                        <li><strong>Critical Warnings:</strong> Low-stock items feature a clear **visual indicator** (e.g., red highlight).</li>
+                    </ul>
+                </div>
+
+                <!-- Feature Card 3: Analytics, Expiry & UI/UX -->
+                <div class="bg-white p-6 rounded-xl feature-card border-t-4 border-primary-green hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
+                    <div class="text-primary-green mb-3">
+                        <!-- Chart Icon -->
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1111 20.945M11 3v18"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Insightful Analytics & Expiry Control</h4>
+                    <!-- FONT STYLING FIX: Changed text-sm to text-base and space-y-1 to space-y-2 for better legibility and spacing -->
+                    <ul class="text-gray-700 text-base list-disc pl-5 space-y-2">
+                        <li><strong>Visual Analytics:</strong> **Chart.js** integration for category-wise stock and expiry distribution.</li>
+                        <li><strong>Expiry Highlights:</strong> Items expiring soon (within X days) are prominently **highlighted**.</li>
+                        <li><strong>Animated Login:</strong> Unique user experience with an **animated cat interface** on the login page.</li>
+                        <li><strong>Modern UI:</strong> Consistent design, responsive layout, and button hover animations throughout.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg text-white mt-16 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2025 SmartStock: Intelligent Home Inventory. Tech Stack: HTML, CSS, JS (Vanilla), Express.js, PostgreSQL.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase Initialization (Kept for environment stability) -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- Firebase Initialization (Mandatory Environment Setup) ---
+        let app;
+        let db;
+        let auth;
+        let userId;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+        try {
+            // Set up logging
+            setLogLevel('Debug');
+
+            // Initialize App
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+
+            // Authentication using the provided token or anonymously
+            const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+            if (initialAuthToken) {
+                signInWithCustomToken(auth, initialAuthToken)
+                    .then((userCredential) => {
+                        userId = userCredential.user.uid;
+                        console.log("Firebase initialized and signed in with custom token. User ID:", userId);
+                    })
+                    .catch((error) => {
+                        console.error("Error signing in with custom token. Signing in anonymously.", error);
+                        signInAnonymously(auth);
+                    });
+            } else {
+                signInAnonymously(auth)
+                    .then((userCredential) => {
+                        userId = userCredential.user.uid;
+                        console.log("Firebase initialized and signed in anonymously. User ID:", userId);
+                    })
+                    .catch((error) => {
+                        console.error("Anonymous sign-in failed:", error);
+                    });
+            }
+        } catch (e) {
+            console.error("Firebase initialization failed:", e);
+        }
+
+    </script>
+
+</body>
+</html>
